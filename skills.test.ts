@@ -24,13 +24,17 @@ const ALLOWED_FIELDS = ["name", "description", "license", "compatibility", "meta
 const NOT_TOOLS = new Set([
   // Arguments.
   "linked_from",
+  "max_chars",
   "max_credits",
+  "not_named_only",
   "prompt_id",
   "url_contains",
   // Fields in tool results.
   "ai_assistants",
   "best_position",
   "blocked_because",
+  "brands_named",
+  "by_prompt_type",
   "compared_with",
   "competitors_named",
   "credits_left",
@@ -41,6 +45,7 @@ const NOT_TOOLS = new Set([
   "likely_files",
   "link_rank",
   "needs_approval",
+  "next_offset",
   "on_project_domain",
   "own_sites_hidden",
   "page_now",

@@ -3,7 +3,7 @@
   "name": "com.getseopen/seopen",
   "title": "SEOpen",
   "description": "SEO data for agents: Search Console, rankings, site audits, AI visibility, backlinks and fixes.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "websiteUrl": "https://getseopen.com/docs/agents/connect",
   "repository": { "url": "https://github.com/SEOpen/seopen-agent", "source": "github" },
   "icons": [
