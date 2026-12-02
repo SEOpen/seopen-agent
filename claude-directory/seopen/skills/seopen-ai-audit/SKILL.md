@@ -24,7 +24,7 @@ It reads saved answers, so it costs nothing. Don't start a new run unless the us
 ## 1. Gather (free)
 
 1. `list_projects`. If the site isn't there, the connector is signed in to another workspace: say so and stop.
-2. `get_ai_visibility` for the project. Note the run date, the figures by platform, generic and branded apart (`by_prompt_type`), `share_of_voice`, `top_cited_domains`, and each prompt's `ai_overview` (whether Google shows an AI Overview for it and cites the site).
+2. `get_ai_visibility` for the project. Note the run date, the figures by platform, generic and branded apart (`by_prompt_type`), `share_of_voice`, `top_cited_domains`, and each prompt's `ai_overview` (whether Google shows an AI Overview for it and cites the site; null means it hasn't been checked).
 3. `get_ai_answers` for the text. With ten prompts or fewer, read every prompt in full: one call per `prompt_id` with `max_chars` at 5000. Answers often put their closing pick (budget, beginners, best value) and some brands only at the end, so a short read misses them. With more prompts, triage with `max_chars` at 1500, paging with `offset` until `next_offset` is null, then read the prompts that matter in full. Start a big set with `not_named_only`.
 4. `get_ai_actions` for the pages each lost prompt's answers cite, sorted into `write`, `featured` and `thread`. It lists 10 prompts and 5 actions each by default; raise `limit` and `actions_per_prompt` when `total_prompts` or a prompt's `actions_total` is larger and you need the rest. Five per prompt is usually enough to pick fixes. Tracked competitors' own pages aren't listed as `featured`; find them in the citations (step 5).
 5. `seo/facts.md`, if the repo has it. Without it, step 4 can only flag claims for the owner to confirm: say so, and offer `seopen-facts` to set the file up.
@@ -56,7 +56,7 @@ Propose new prompts written the way a customer would ask, each with a topic, in 
 
 Give a table, one row per prompt and a column per platform, with the run date. In each cell put two things from the text:
 
-- **The pick**: the brand the answer recommends, or "none" when it lists options without choosing. Note split picks ("best for budgets: Acme"). Don't count the brand the prompt itself names.
+- **The pick**: the brand the answer recommends, or "none" when it lists options without choosing. Note split picks, where the answer names one brand for one need ("for the lowest upfront cost, go with Acme"). A "best for" label on every entry is a list, not a pick. Don't count the brand the prompt itself names.
 - **The site**: one of
   - **Recommended**: the answer's pick, or among the few it says to choose from.
   - **Listed**: named among options with no preference.
@@ -64,31 +64,40 @@ Give a table, one row per prompt and a column per platform, with the run date. I
   - **Cited, not named**: a page of the site is cited, but the answer doesn't name it.
   - **Missing**.
 
-`mentioned`, `cited`, `position` and `brands_named` are the starting point; the text decides the rest. `brands_named` lists tracked brands only, named ones first, then those an answer only cites (`named: false`).
+An answer with `status: failed` has no text. Mark its cell "failed" and leave it out of the pick, the winner and the site's count: it isn't a miss.
+
+`mentioned`, `cited`, `position` and `brands_named` are the starting point; the text decides the rest. `brands_named` lists tracked brands only, named ones first, then those an answer only cites (`named: false`), each with the `name` SEOpen shows it under.
 
 Note how each answer that names the site describes it: what it is, who it's for and what it costs, for step 4.
 
-For each prompt, name its winner: the brand most answers pick. Mark it **up for grabs** when no brand is the clear pick, or each platform picks a different one. Those move most easily.
+**Branded prompts** are about the site, so the five kinds above don't fit. Give each platform's verdict on the site instead (positive, hedged or negative) with a short quote, and take its claims to step 4.
 
-**When no generic answer names the site**, the site column is all "Missing". Fill the pick column anyway, then run only the name mix-up check from step 4: on the branded prompts if there are any, and in any case across the generic answers, looking for names close to the site's and for near-names that are only cited (`named: false` in `brands_named`). Propose a branded prompt in step 2 if there's none. Then go to step 5.
+For each generic prompt, name its winner from the answers that pick one: the brand most of them pick. Say how many answers picked none. Mark it **up for grabs** when the answers that pick choose different brands, or none picks. Those move most easily.
+
+**When no generic answer names the site**, the site column is all "Missing". Fill the pick column anyway, then run only the name mix-up check from step 4: on the branded prompts if there are any, and in any case across the generic answers, looking for names close to the site's and for near-names that are only cited (`named: false` in `brands_named`). Finding no mix-up in generic answers doesn't rule one out: a similar name usually shows only when an assistant is asked about the brand itself. Say so, and propose a branded prompt in step 2 if there's none. Then go to step 5.
 
 ## 4. Check what they say about the site
 
 Compare every claim an answer makes about the site with `seo/facts.md`: what it is, who it's for, prices and plans, limits, features, integrations, what it doesn't do, and where it operates. Mark each claim right, wrong, out of date, or not in the facts file (a question for the owner, not an error).
 
-For each wrong or out-of-date claim, find where it came from. Open the pages that answer cites and look for the claim: an old page on the site, a directory or review listing, a comparison page, a forum post. Say which page, and quote the phrase. If none of the cited pages has it, say the source is unknown.
+For each wrong or out-of-date claim, find where it came from. Open the pages that answer cites and look for the claim: an old page on the site, a directory or review listing, a comparison page, a forum post. Say which page, and quote the phrase. If a cited page won't open (it refuses the fetch), say "not verified" and give its URL for the user to check; don't call the source unknown. If the pages that open don't have it, and none was left unverified, say the source is unknown.
 
-Then check for a **name mix-up**: an answer that describes a different business with the same or a similar name, such as another category, another country, or a domain that isn't the site's. Say which answers and what they confused. SEOpen's counts for those answers are wrong too, since it matched the name.
+If the source is a directory or review listing the business can claim or edit, note it for step 7, and note any name, address or phone on it that differs from the site's.
+
+Then check for a **name mix-up**: an answer that describes a different business with the same or a similar name, such as another category, another country, or a domain that isn't the site's. Say which answers and what they confused. When an answer describes only the other business, SEOpen's count for it is wrong, since it matched the name. When it blends the two, the count is right and the description isn't.
 
 ## 5. Say why each lost prompt was lost
 
 First find the site's own page for the prompt, if it has one: the repo's pages or its sitemap, `get_search_console` with dimension `query_page` (or `contains` on the prompt's words), or `get_rankings`. When two pages could answer, take the one whose form matches what the answers cite: a list page when they cite lists, a comparison when they cite comparisons.
 
-Then check where that page ranks for the prompt's keyword. The keyword is the prompt's `keyword` from `get_ai_answers`; when it's null, use the closest keyword tracked in `get_rankings`, or the closest Search Console query, and say which. A null position in `get_rankings` means the page wasn't found within the depth it checks: treat that, and anything below page one (past position 10), as "the page isn't found". A page's average position over all its searches is only a hint.
+Then check where that page ranks for the prompt's keyword. The keyword is the prompt's `keyword` from `get_ai_answers`. When it's null, is just the question itself, or isn't tracked in `get_rankings`, use the closest tracked keyword or the closest Search Console query, and say which. A null position in `get_rankings` means the page wasn't found within the depth it checks: treat that, and anything below page one (past position 10), as "the page isn't found". A page's average position over all its searches is only a hint.
+
+If Search Console shows a different page of the site for the keyword than the one written for it (a general service page instead of the city page, say), say so. The fix is the targeting and internal links of the page written for it, not a new page.
 
 For each generic prompt where the site is listed, in passing or missing, give one main reason with its evidence (a citation URL, a ranking, or a short quote), or say it's unclear. When more than one fits:
 
 - A reason about the site's own page (not found, or found but losing) leads, since that's the part the site can change. Name the other reason as a second.
+- Except: when the page ranks in the top 5 and every answer cites only lists, reviews or directories, "built from lists" leads. A page that ranks that well and isn't cited points to the lists deciding the answers.
 - "Read as another topic" never replaces another reason: reword the prompt (fix 1 in step 7) and route the prompt by its other reason as well.
 
 The reasons:
@@ -111,6 +120,8 @@ Leave out what isn't a competitor: free tools from the big platforms, and tools 
 
 SEOpen matches a competitor by its domain's name and any aliases. A product sold under another name than its domain (a domain like `getacme.example` for a product called "Acme Studio") isn't counted under that name until an alias is added, which is done in SEOpen: no tool here adds one. Say so for each such competitor.
 
+List the tracked competitors that no answer names, too. They may compete in search but not in AI answers, and they still take room in share of voice: the user may want to keep them or drop them in SEOpen.
+
 Offer `add_competitors` for the ones the user picks: call it without `confirm`, show the preview, confirm on a yes. Tracked competitors show in share of voice from the next run.
 
 ## 7. Rank the fixes
@@ -127,10 +138,11 @@ This is the order of kinds of fix, not the five fixes. Fill the five from the to
 
 Give at most five, each with the prompt, the reason from step 5 and who makes it. Route by the reason first, then by the prompt's intent:
 
-- The page isn't found: `seopen-optimize-page` for the searches it already shows for, and `seopen-internal-links` to send it more links.
+- The page isn't found: `seopen-optimize-page` for the searches it already shows for, and `seopen-internal-links` to send it more links. When Google shows another page of the site for the keyword, the same two, on the page written for it.
 - The page is found but loses: `seopen-optimize-page`, and `seopen-ai-citations` to compare it with the pages that do get cited.
 - No page answers it: for an alternatives or comparison prompt, `seopen-vs-pages`; otherwise a brief with `create_content_brief` (preview first; it quotes credits when its lookups aren't saved), then `seopen-write`.
 - A wrong fact on the site's own pages: `seopen-facts`, which finds every page with the old value.
+- A wrong fact on a directory or review listing the business can claim or edit: the user fixes it there. Send any name, address or phone that differs from the site's to `seopen-local-audit`.
 - A wrong fact on someone else's page: a short correction request for the user to send, stating the right fact and where it's published on the site.
 - Built from lists: `seopen-link-prospects`, or the `featured` pages from `get_ai_actions`.
 - A competitor sets the terms: answer the same question on the site's own page, in its own terms: `seopen-optimize-page` when the page exists, `seopen-vs-pages` when it doesn't.
@@ -157,7 +169,7 @@ In chat, in this order:
 5. Lost prompts with their reasons.
 6. Competitors not tracked.
 7. The fixes, at most five, each with the skill that makes it.
-8. AI Overviews: one line per prompt from `get_ai_visibility`, whether one shows and whether it cites the site. `get_ai_answers` has no Overview text, so say no more than that.
+8. AI Overviews: one line per prompt from `get_ai_visibility`, whether one shows and whether it cites the site, or that it hasn't been checked yet when `ai_overview` is null. `get_ai_answers` has no Overview text, so say no more than that.
 9. Whether AI visits can be measured.
 
 Offer it as a Markdown file too. Then offer the first fix.
