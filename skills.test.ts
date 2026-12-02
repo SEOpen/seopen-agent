@@ -24,13 +24,16 @@ const ALLOWED_FIELDS = ["name", "description", "license", "compatibility", "meta
 const NOT_TOOLS = new Set([
   // Arguments.
   "linked_from",
+  "actions_per_prompt",
   "max_chars",
   "max_credits",
   "not_named_only",
   "prompt_id",
   "url_contains",
   // Fields in tool results.
+  "actions_total",
   "ai_assistants",
+  "ai_overview",
   "best_position",
   "blocked_because",
   "brands_named",
@@ -50,6 +53,7 @@ const NOT_TOOLS = new Set([
   "own_sites_hidden",
   "page_now",
   "page_type",
+  "query_page",
   "proposed_change",
   "rank_place",
   "recent_results",
@@ -61,6 +65,7 @@ const NOT_TOOLS = new Set([
   "top_queries",
   "top_query",
   "top_results_headings",
+  "total_prompts",
   "under_90_days",
   "url_is_origin_only",
   "why_it_matters",
