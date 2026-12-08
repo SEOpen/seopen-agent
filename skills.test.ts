@@ -255,6 +255,8 @@ describe("the copy for Claude's plugin directory", () => {
     const manifest = JSON.parse(readFileSync(path.join(OUT, ".claude-plugin/plugin.json"), "utf8"));
     expect(manifest.displayName).toBe("SEOpen");
     expect(manifest.supportUrl).toBe("https://getseopen.com/docs/agents/plugin");
+    // Its icon is uploaded in the portal: the automated review refuses image files it can't check.
+    expect(manifest).not.toHaveProperty("icon");
   });
 
   it("is current: run node scripts/claude-directory.mjs after changing a skill", () => {
@@ -265,7 +267,7 @@ describe("the copy for Claude's plugin directory", () => {
 
   it("holds only files the directory takes from any organization, and no scripts", () => {
     for (const [file, contents] of copy) {
-      expect(file, "a file type the directory refuses").toMatch(/(?:\.(?:md|json|png)|^LICENSE)$/);
+      expect(file, "a file type the directory refuses (its review refuses images and fonts)").toMatch(/(?:\.(?:md|json)|^LICENSE)$/);
       expect(contents.subarray(0, 2).toString(), file).not.toBe("#!");
     }
   });
