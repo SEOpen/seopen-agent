@@ -2,8 +2,10 @@
 //
 // The directory takes scripts only from Verified organizations, and its check reads a key variable, or
 // prose such as "pass `urls`" (like the pass password command), as a credential. So this copy is
-// plugins/seopen without its two scripts, the Codex files and the key steps, and the skills that used
-// a script do the same checks from written steps. Edit plugins/seopen or the texts in
+// plugins/seopen without its two scripts, the Codex files, the key steps and its icons, and the skills
+// that used a script do the same checks from written steps. The directory's automated review refuses
+// images it can't check (the icons got v0.6.0 refused on 2026-11-25); the listing's icon is uploaded in
+// its portal instead. Edit plugins/seopen or the texts in
 // claude-directory/overrides, never claude-directory/seopen. skills.test.ts checks the copy is current.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -14,7 +16,7 @@ const SOURCE = path.join(root, "plugins/seopen");
 const OVERRIDES = path.join(root, "claude-directory/overrides");
 export const OUT = path.join(root, "claude-directory/seopen");
 
-const LEFT_OUT = [/^\.codex/, /\/scripts\//];
+const LEFT_OUT = [/^\.codex/, /\/scripts\//, /^assets\//];
 const override = (name) => readFileSync(path.join(OVERRIDES, name), "utf8");
 
 /** Replaces text that must be in the skill exactly once, so a changed skill fails here instead of shipping half edited. */
@@ -36,8 +38,13 @@ const EDITS = {
   "README.md": () => override("README.md"),
 
   // The directory shows "Seopen" without a display name, and reads the support link from the README without one.
+  // The icon file isn't in this copy (LEFT_OUT), so the manifest doesn't name it.
   ".claude-plugin/plugin.json": (t) =>
-    swap(t, '  "name": "seopen",\n', '  "name": "seopen",\n  "displayName": "SEOpen",\n  "supportUrl": "https://getseopen.com/docs/agents/plugin",\n'),
+    swap(
+      swap(t, '  "name": "seopen",\n', '  "name": "seopen",\n  "displayName": "SEOpen",\n  "supportUrl": "https://getseopen.com/docs/agents/plugin",\n'),
+      '  "icon": "./assets/icon.png",\n',
+      "",
+    ),
 
   "skills/seopen-internal-links/SKILL.md": (t) => {
     t = swap(t, "Needs the SEOpen MCP server, git, Node 18 or later, and the site's source code.", "Needs the SEOpen MCP server, git, and the site's source code.");
