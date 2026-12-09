@@ -37,6 +37,8 @@ const NOT_TOOLS = new Set([
   "credits_spent",
   "credits_unlimited",
   "first_step",
+  "google_ai",
+  "google_search_ai",
   "latest_result",
   "likely_files",
   "link_rank",
