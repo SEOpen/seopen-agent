@@ -11,4 +11,4 @@ Include what you found, how to reproduce it, and what it lets someone do. We'll 
 - The plugin and skills in this repository, on its default branch.
 - SEOpen itself, whose code is in [SEOpen/seopen](https://github.com/SEOpen/seopen): read [its security policy](https://github.com/SEOpen/seopen/blob/main/SECURITY.md) before testing getseopen.com.
 
-The plugin holds no keys: it signs in to SEOpen with OAuth. If you use an SEOpen key with another agent, keep it out of repositories and logs, and revoke it on SEOpen's MCP page if it leaks.
+The plugin holds no keys: it signs in to SEOpen with OAuth. If you use an SEOpen key with another agent, keep it out of repositories and logs, and revoke it on SEOpen's Agents page if it leaks.
