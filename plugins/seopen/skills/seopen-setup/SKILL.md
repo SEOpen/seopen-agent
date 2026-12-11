@@ -9,7 +9,7 @@ compatibility: Needs a SEOpen account. The Claude Code and Codex plugins and the
 
 ## Rules
 
-- Never ask the user to paste a key into this chat, and never print one. If they paste one anyway, tell them to delete it on SEOpen's MCP page and make another.
+- Never ask the user to paste a key into this chat, and never print one. If they paste one anyway, tell them to delete it on SEOpen's Agents page and make another.
 - Never write a key into a repository, `.mcp.json` or any file that gets committed.
 - Nothing here spends research credits or changes anything.
 
