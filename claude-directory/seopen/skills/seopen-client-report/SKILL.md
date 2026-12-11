@@ -14,7 +14,7 @@ A report someone who isn't an SEO can read in three minutes. This uses saved dat
 Ask which project, the period (default the last 28 days) and who it's for. Then:
 
 1. `get_overview` and `what_changed`: the headline numbers and changes, each with what it's compared with.
-2. `get_search_console` with `days: 28`: clicks, impressions and the pages and searches that moved. Add `compare: "year"` when the site is over a year old.
+2. `get_search_console` with `days: 28`: clicks, impressions and the pages and searches that moved. Add `compare: "year"` when the site is over a year old. Its `google_ai` gives the impressions and clicks from Google's AI Overviews and AI Mode: part of those totals, so report them as a share, never added on.
 3. `get_analytics`: organic sessions and, on GA4, key events and revenue. Its `ai_assistants` says how many sessions came from ChatGPT, Perplexity and the other assistants; when it says `available: false`, give its reason instead of a number.
 4. `get_rankings` with `days: 30`.
 5. `list_fixes` with `status: ["live", "measured"]`: work done and what it did. This includes changes logged with `record_change` (`source: "manual"`), such as rewritten pages, new pages and new internal links; their `applied_note` says what was done.
