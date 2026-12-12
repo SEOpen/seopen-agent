@@ -44,9 +44,9 @@ The last command opens SEOpen in your browser. Sign in, choose what Codex may do
 
 ## The skills
 
-25 skills, listed with their costs in [the plugin README](plugins/seopen/README.md):
+26 skills, listed with their costs in [the plugin README](plugins/seopen/README.md):
 
-- **Find**: striking distance, content refresh, keyword research, keyword gap, keyword clusters, teardowns, competitor plans, link prospects, free tool ideas, AI visibility, AI citations and local audits.
+- **Find**: striking distance, content refresh, keyword research, keyword gap, keyword clusters, teardowns, competitor plans, link prospects, free tool ideas, AI visibility, AI citations, AI audits and local audits.
 - **Fix and write**: fix SEOpen's issues, improve a page, write a new page from a brief, comparison and alternatives pages, internal links, indexing, a facts file the writing skills read, site migrations and a pre-deploy check.
 - **Run on a schedule**: autopilot, which ships at most one change a run as a pull request.
 - **Report**: a weekly review and a monthly client report.
