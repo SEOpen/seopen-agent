@@ -25,11 +25,11 @@ There is no API to ask Google to index a page. The owner opens the page's Search
 1. Call `whoami`. If the call fails, the connection isn't set up: use the `seopen-setup` skill. Note whether the key can make changes.
 2. Call `list_projects`. Match the project to this repository by its domain, and ask when it's unclear. Pass that `project` in every call.
 3. Work out the framework, as `seopen-fix` does:
-   - `next` in `package.json`, with an `app/` or `src/app/` folder: [references/nextjs.md](references/nextjs.md).
-   - `astro`: [references/astro.md](references/astro.md).
-   - `@sveltejs/kit`: [references/sveltekit.md](references/sveltekit.md).
-   - HTML files that are the source of the site: [references/html.md](references/html.md).
-   - Anything else: say this skill wasn't written for it, and go on only if the user wants, starting from [references/html.md](references/html.md).
+   - `next` in `package.json`, with an `app/` or `src/app/` folder: [../../references/nextjs.md](../../references/nextjs.md).
+   - `astro`: [../../references/astro.md](../../references/astro.md).
+   - `@sveltejs/kit`: [../../references/sveltekit.md](../../references/sveltekit.md).
+   - HTML files that are the source of the site: [../../references/html.md](../../references/html.md).
+   - Anything else: say this skill wasn't written for it, and go on only if the user wants, starting from [../../references/html.md](../../references/html.md).
 4. If the working tree has uncommitted changes, ask before going on. Run the build once now, so you know whether it was already failing.
 
 ## 2. Find the pages Google hasn't indexed

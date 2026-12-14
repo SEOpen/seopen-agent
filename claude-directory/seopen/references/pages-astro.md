@@ -29,7 +29,7 @@ pubDate: 2026-11-18
 
 - Use the same field names and date format as the other posts. `pubDate` above is only an example.
 - If the layout writes Open Graph tags, check which props feed them, such as an image, and pass those too.
-- Lengths and wording: follow `references/writing.md`.
+- Lengths and wording: follow `writing.md`.
 
 ## 3. Sitemap
 
@@ -60,7 +60,7 @@ Add `author` or `image` only if the page has them. Never add ratings, reviews or
 
 ## 5. Internal links
 
-Add links from existing pages or posts in their own syntax (an `<a>` in `.astro`, a Markdown link in `.md`), following the link rules in `references/writing.md`. Match the site's `trailingSlash` and `base` settings.
+Add links from existing pages or posts in their own syntax (an `<a>` in `.astro`, a Markdown link in `.md`), following the link rules in `writing.md`. Match the site's `trailingSlash` and `base` settings.
 
 ## 6. Check the built output
 

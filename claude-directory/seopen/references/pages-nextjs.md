@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 - Check what the root layout's `openGraph` already sets. Open Graph from a layout is replaced, not merged, by a page's `openGraph`, so copy any fields the page still needs, such as `siteName` or `images`.
 - A social image is either `openGraph.images` or an `opengraph-image` file beside the page. Use whichever the repo uses.
-- Lengths and wording: follow `references/writing.md`.
+- Lengths and wording: follow `writing.md`.
 
 ## 3. Sitemap
 
@@ -60,7 +60,7 @@ Leave out `image`, `dateModified` or `publisher` unless the page has them. Never
 
 ## 5. Internal links
 
-Add links from existing pages with `next/link` or the Markdown link syntax the content uses, following the link rules in `references/writing.md`. Use the path the site serves, matching `trailingSlash` in `next.config`.
+Add links from existing pages with `next/link` or the Markdown link syntax the content uses, following the link rules in `writing.md`. Use the path the site serves, matching `trailingSlash` in `next.config`.
 
 ## 6. Check the built output
 

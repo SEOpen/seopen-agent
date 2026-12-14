@@ -28,10 +28,10 @@ Ask, or read from the repo and the request:
 - The old and new base URLs, with `https` and `www` exactly as the new site will serve them, and the trailing slash rule.
 - Where production is hosted, so the redirects go in the right file. Read [references/redirects.md](references/redirects.md).
 - The framework, for the base URL, canonical and sitemap code:
-  - Next.js App Router: [references/nextjs.md](references/nextjs.md).
-  - Astro: [references/astro.md](references/astro.md).
-  - SvelteKit: [references/sveltekit.md](references/sveltekit.md).
-  - Plain HTML or anything else: [references/html.md](references/html.md).
+  - Next.js App Router: [../../references/nextjs.md](../../references/nextjs.md).
+  - Astro: [../../references/astro.md](../../references/astro.md).
+  - SvelteKit: [../../references/sveltekit.md](../../references/sveltekit.md).
+  - Plain HTML or anything else: [../../references/html.md](../../references/html.md).
 
 If the working tree has uncommitted changes, ask before going on. Run the build once now, so you know whether it was already failing.
 

@@ -28,7 +28,7 @@ Find where existing posts get their tags: `<svelte:head>` in the post route, or 
 </svelte:head>
 ```
 
-Field names like `data.meta` above are only an example; use what the route's `load` returns. Lengths and wording: follow `references/writing.md`.
+Field names like `data.meta` above are only an example; use what the route's `load` returns. Lengths and wording: follow `writing.md`.
 
 ## 3. Sitemap
 
@@ -63,7 +63,7 @@ On an older Svelte, `export let data;` replaces `$props()`. Add `author`, `image
 
 ## 5. Internal links
 
-Add links from existing pages or posts with a plain `<a href>` or the Markdown link syntax, following the link rules in `references/writing.md`. Match the site's `trailingSlash` setting. On a prerendered site, these links are also how the crawler finds the new page.
+Add links from existing pages or posts with a plain `<a href>` or the Markdown link syntax, following the link rules in `writing.md`. Match the site's `trailingSlash` setting. On a prerendered site, these links are also how the crawler finds the new page.
 
 ## 6. Check the built output
 

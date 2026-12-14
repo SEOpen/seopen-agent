@@ -31,11 +31,11 @@ People who search "<competitor> alternatives" or "<us> vs <competitor>" are clos
 2. Call `list_projects`. Match the project to this repo by its domain, and pass that `project` in every call. The project's row lists the competitors already saved in SEOpen.
 3. Read `seo/facts.md` and its Competitors section. Work out the business type (local service, software, online store, other) from the site, or from `seo/autopilot.md` when it exists.
 4. Work out the framework and read the matching reference:
-   - Next.js App Router: [references/pages-nextjs.md](references/pages-nextjs.md)
-   - Astro: [references/pages-astro.md](references/pages-astro.md)
-   - SvelteKit: [references/pages-sveltekit.md](references/pages-sveltekit.md)
-   - Plain HTML, or anything else (start here and find the real source): [references/pages-html.md](references/pages-html.md)
-5. Read [references/writing.md](references/writing.md) and [references/page-template.md](references/page-template.md). Look for comparison or alternatives pages the site already has. When they exist, their shape wins over the template's section order, but the fair-claims checklist still applies in full.
+   - Next.js App Router: [../../references/pages-nextjs.md](../../references/pages-nextjs.md)
+   - Astro: [../../references/pages-astro.md](../../references/pages-astro.md)
+   - SvelteKit: [../../references/pages-sveltekit.md](../../references/pages-sveltekit.md)
+   - Plain HTML, or anything else (start here and find the real source): [../../references/pages-html.md](../../references/pages-html.md)
+5. Read [../../references/writing.md](../../references/writing.md) and [references/page-template.md](references/page-template.md). Look for comparison or alternatives pages the site already has. When they exist, their shape wins over the template's section order, but the fair-claims checklist still applies in full.
 
 ## 2. Pick the competitors
 
@@ -87,7 +87,7 @@ Follow the section order in [references/page-template.md](references/page-templa
 - **Vs page**: the two-sentence verdict (first sentence: when they're the better choice), the table of differences with sources, costs at three realistic sizes, how to switch, where they're better, an FAQ phrased the way buyers ask.
 - **Alternatives page**: the answer, why people switch (recurring reasons only), four to eight real options with the user's placed where it honestly fits, a summary table, how to choose, an FAQ.
 
-Write it by [references/writing.md](references/writing.md). Use the framework reference for the route, title, description, canonical, sitemap entry and structured data. FAQ markup only if the site already uses it. Then run the fair-claims checklist at the end of the template, and fix anything it catches.
+Write it by [../../references/writing.md](../../references/writing.md). Use the framework reference for the route, title, description, canonical, sitemap entry and structured data. FAQ markup only if the site already uses it. Then run the fair-claims checklist at the end of the template, and fix anything it catches.
 
 Link to the new page from related pages, such as pricing, features, and an existing page on the same competitor. Add those links yourself and note the pages, or hand off to `seopen-internal-links`.
 

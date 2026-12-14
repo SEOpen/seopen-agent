@@ -22,11 +22,11 @@ You change the code. SEOpen says what's worth changing, checks that it reached t
 1. Call `whoami`. If the call fails, the connection isn't set up: use the `seopen-setup` skill. Note whether the key can make changes.
 2. Call `list_projects`. If there are several, match the project to this repository by its domain (look in the README, config and site URL settings) and ask the user when it's unclear. Pass that `project` in every call.
 3. Work out the framework, in this order:
-   - `next` in `package.json`, with an `app/` or `src/app/` folder: read [references/nextjs.md](references/nextjs.md).
-   - `astro` in `package.json`: read [references/astro.md](references/astro.md).
-   - `@sveltejs/kit` in `package.json`: read [references/sveltekit.md](references/sveltekit.md).
-   - HTML files that are the source of the site: read [references/html.md](references/html.md).
-   - Anything else, including a Next.js `pages/` router, Hugo, Jekyll, Eleventy or a CMS: tell the user this skill wasn't written for it. Continue only if they want you to, and start from [references/html.md](references/html.md), which covers finding the real source.
+   - `next` in `package.json`, with an `app/` or `src/app/` folder: read [../../references/nextjs.md](../../references/nextjs.md).
+   - `astro` in `package.json`: read [../../references/astro.md](../../references/astro.md).
+   - `@sveltejs/kit` in `package.json`: read [../../references/sveltekit.md](../../references/sveltekit.md).
+   - HTML files that are the source of the site: read [../../references/html.md](../../references/html.md).
+   - Anything else, including a Next.js `pages/` router, Hugo, Jekyll, Eleventy or a CMS: tell the user this skill wasn't written for it. Continue only if they want you to, and start from [../../references/html.md](../../references/html.md), which covers finding the real source.
 4. If the working tree has uncommitted changes, ask before going on. Run the project's build once now, so you know whether it was already failing.
 
 ## 2. Choose the work

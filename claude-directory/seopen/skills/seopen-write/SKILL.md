@@ -24,11 +24,11 @@ You write one page that earns its place: it answers the search, says something t
 1. Call `whoami`. If the call fails, the connection isn't set up: use the `seopen-setup` skill. Note whether the key can make changes and spend research credits.
 2. Call `list_projects`. If there are several, match the project to this repository by its domain (README, config, site URL settings) and ask when it's unclear. Pass that `project` in every call.
 3. Work out the framework, in this order:
-   - `next` in `package.json`, with an `app/` or `src/app/` folder: read [references/pages-nextjs.md](references/pages-nextjs.md).
-   - `astro` in `package.json`: read [references/pages-astro.md](references/pages-astro.md).
-   - `@sveltejs/kit` in `package.json`: read [references/pages-sveltekit.md](references/pages-sveltekit.md).
-   - HTML files that are the source of the site, or Jekyll, Hugo or Eleventy: read [references/pages-html.md](references/pages-html.md).
-   - Anything else, including a Next.js `pages/` router or a CMS that holds the pages outside the repo: tell the user this skill wasn't written for it. For a CMS, offer the finished text in chat for them to paste in. Continue in the repo only if they want you to, starting from [references/pages-html.md](references/pages-html.md).
+   - `next` in `package.json`, with an `app/` or `src/app/` folder: read [../../references/pages-nextjs.md](../../references/pages-nextjs.md).
+   - `astro` in `package.json`: read [../../references/pages-astro.md](../../references/pages-astro.md).
+   - `@sveltejs/kit` in `package.json`: read [../../references/pages-sveltekit.md](../../references/pages-sveltekit.md).
+   - HTML files that are the source of the site, or Jekyll, Hugo or Eleventy: read [../../references/pages-html.md](../../references/pages-html.md).
+   - Anything else, including a Next.js `pages/` router or a CMS that holds the pages outside the repo: tell the user this skill wasn't written for it. For a CMS, offer the finished text in chat for them to paste in. Continue in the repo only if they want you to, starting from [../../references/pages-html.md](../../references/pages-html.md).
 4. Work out the business type from the site: local service, software, online store or other. It decides what the page needs (step 7).
 5. If the working tree has uncommitted changes, ask before going on. Run the project's build once now, so you know whether it was already failing.
 
@@ -77,13 +77,13 @@ Wait for the answers. Leave out any section whose facts they can't give, and tel
 
 ## 7. Write the page
 
-Follow [references/writing.md](references/writing.md) for every word, and the framework reference for the files, title, description, canonical, sitemap entry and structured data.
+Follow [../../references/writing.md](../../references/writing.md) for every word, and the framework reference for the files, title, description, canonical, sitemap entry and structured data.
 
 - Start from the brief's outline. Keep a heading only if you have the facts for it, and add the questions people ask that you can answer.
 - The first two sentences answer the main search. The page's angle from step 5 shows early, not in the last section.
 - Fit it to the business: for a local service, the area served, prices or price ranges the owner gave, and how to book; for software, the steps in the product, its limits and who it suits; for an online store, the product details, sizes, delivery and returns from the facts file.
 - Link from the new page to the pages under the brief's "Link from the new page to", where a sentence already fits.
-- Run the self-check at the end of `references/writing.md` on the final text, and fix what fails.
+- Run the self-check at the end of `../../references/writing.md` on the final text, and fix what fails.
 
 ## 8. Link to it from at least three pages
 
@@ -93,7 +93,7 @@ Choose at least three existing pages on the same topic:
 - pages with impressions for related searches: `get_search_console` with `dimension: "query_page"` and `contains` set to a topic word;
 - pages in the repo on the same subject.
 
-Add one link on each, inside a sentence that fits, with link text close to the new page's main search, following the link rules in `references/writing.md`. If fewer than three pages fit, say so rather than forcing a link. For more internal linking than this, hand off to `seopen-internal-links`.
+Add one link on each, inside a sentence that fits, with link text close to the new page's main search, following the link rules in `../../references/writing.md`. If fewer than three pages fit, say so rather than forcing a link. For more internal linking than this, hand off to `seopen-internal-links`.
 
 ## 9. Build and commit
 
