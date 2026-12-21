@@ -132,6 +132,48 @@ export function build() {
   for (const file of Object.keys(EDITS)) if (!out.has(file)) throw new Error(`${file} is edited here but isn't in the plugin.`);
   out.set("skills/seopen-migration/references/check-redirects.md", Buffer.from(override("check-redirects.md")));
   out.set("LICENSE", readFileSync(path.join(root, "LICENSE")));
+  return shareReferences(out);
+}
+
+/**
+ * The directory's policy check refused 014e388 on 2026-12-14 as "Too much text to check". A quarter of that
+ * text was the same reference files copied into several skills, so this copy keeps one of each in a
+ * top-level references/ folder and points the skills at it. A file goes there only if every skill that
+ * has it has the same text.
+ */
+function shareReferences(out) {
+  const byName = new Map();
+  for (const [file, contents] of out) {
+    const m = file.match(/^skills\/([^/]+)\/references\/([^/]+\.md)$/);
+    if (!m) continue;
+    if (!byName.has(m[2])) byName.set(m[2], []);
+    byName.get(m[2]).push({ file, skill: m[1], contents });
+  }
+  const shared = new Map();
+  for (const [name, copies] of byName) {
+    if (copies.length < 2 || copies.some((c) => !c.contents.equals(copies[0].contents))) continue;
+    shared.set(name, copies.map((c) => c.skill));
+    for (const c of copies) out.delete(c.file);
+    out.set(`references/${name}`, copies[0].contents);
+  }
+  const names = [...shared.keys()].map((n) => n.replace(/[.]/g, "\\.")).join("|");
+  if (!names) return out;
+  for (const [file, contents] of out) {
+    if (!file.endsWith(".md")) continue;
+    let text = contents.toString("utf8");
+    if (file.startsWith("references/")) {
+      // Shared files sit side by side now.
+      text = text.replace(new RegExp(`references/(${names})`, "g"), "$1");
+    } else if (file.startsWith("skills/")) {
+      const skill = file.split("/")[1];
+      const depth = file.split("/").length - 3; // folders below the skill's own
+      const up = "../".repeat(depth + 2);
+      text = text.replace(new RegExp(`(?<![\\w./])references/(${names})`, "g"), (whole, name) =>
+        shared.get(name).includes(skill) ? `${up}references/${name}` : whole,
+      );
+    } else continue;
+    out.set(file, Buffer.from(text));
+  }
   return out;
 }
 

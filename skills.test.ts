@@ -277,7 +277,14 @@ describe("the copy for Claude's plugin directory", () => {
       if (!file.endsWith(".md")) continue;
       const text = contents.toString();
       expect(text, file).not.toMatch(/SEOPEN_API_KEY|scripts\/|\.sh\b|link-graph|the script\b|\bpass `/i);
-      for (const [, target] of text.matchAll(/\]\((references\/[^)#]+)\)/g)) expect(copy.has(path.posix.join(path.posix.dirname(file), target)), `${file} links to ${target}`).toBe(true);
+      for (const [, target] of text.matchAll(/\]\(((?:\.\.\/)*references\/[^)#]+)\)/g)) expect(copy.has(path.posix.join(path.posix.dirname(file), target)), `${file} links to ${target}`).toBe(true);
+    }
+  });
+
+  it("keeps one copy of each shared reference, at the top, which every skill that uses it links to", () => {
+    for (const name of readdirSync(SHARED_DIR)) {
+      expect(copy.has(`references/${name}`), name).toBe(true);
+      for (const file of copy.keys()) expect(file.endsWith(`/references/${name}`) && file !== `references/${name}`, file).toBe(false);
     }
   });
 

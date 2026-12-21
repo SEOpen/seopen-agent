@@ -25,7 +25,7 @@ On a plain HTML page, write them in the `<head>`:
 <meta property="og:url" content="https://example.com/guides/oak-desk-lead-times" />
 ```
 
-With a generator, the layout writes these from front matter. Set `title` and `description` (or whatever the other posts use) and check the layout reads them. Lengths and wording: follow `references/writing.md`. The canonical is the full address in the form the site serves: `https`, with or without `www`, with or without a trailing slash.
+With a generator, the layout writes these from front matter. Set `title` and `description` (or whatever the other posts use) and check the layout reads them. Lengths and wording: follow `writing.md`. The canonical is the full address in the form the site serves: `https`, with or without `www`, with or without a trailing slash.
 
 ## 3. Sitemap
 
@@ -62,7 +62,7 @@ Add `author`, `image` or `dateModified` only if the page has them. Never add rat
 
 ## 5. Internal links
 
-Add links from existing pages, following the link rules in `references/writing.md`. With no shared template, a link in a header or menu has to be added to every file: find them all with a search first. Use the path form the site serves.
+Add links from existing pages, following the link rules in `writing.md`. With no shared template, a link in a header or menu has to be added to every file: find them all with a search first. Use the path form the site serves.
 
 ## 6. Check the output
 
