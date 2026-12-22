@@ -1,6 +1,6 @@
 # SEOpen plugin
 
-Skills and the MCP connection for [SEOpen](https://getseopen.com): 25 skills in four groups.
+Skills and the MCP connection for [SEOpen](https://getseopen.com): 26 skills in four groups.
 
 ### Find
 
@@ -18,6 +18,7 @@ Skills and the MCP connection for [SEOpen](https://getseopen.com): 25 skills in 
 | `seopen-free-tool-idea` | Free tools worth building, checked against real searches | Asks you to approve research credits first |
 | `seopen-ai-visibility-check` | How AI answers mention your site, what they cite and who they name instead | Free |
 | `seopen-ai-citations` | Why AI answers cite other pages, and what to change on yours | Free |
+| `seopen-ai-audit` | Reads what AI answers say about you: recommended or only listed, wrong facts, why you lose each question, and what to fix first | Free |
 | `seopen-local-audit` | Google Maps rankings, your listing and your site's local details | Free, setup asks first |
 
 ### Fix and write
