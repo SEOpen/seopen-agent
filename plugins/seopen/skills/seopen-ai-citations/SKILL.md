@@ -13,7 +13,7 @@ It uses saved answers, so it costs nothing. Don't start a new check: `run_ai_vis
 
 ## 1. Gather (free)
 
-Call `list_projects`, then `get_ai_actions`. If it says there are no answers, call `get_ai_visibility`: when no prompts are set up, offer to add some with `add_ai_prompts`: questions customers really ask, three to ten, fitted to the business ("best plumber in Salem", "alternatives to <competitor>", "is <product type> worth it"). Call without `confirm` and show the preview first, then stop: answers come in on Monday's check.
+Call `list_projects`, then `get_ai_actions`. When Search Console is connected, `get_search_console` with `scope: "google_ai"` lists the site's pages Google's AI Overviews and AI Mode already show, with their impressions and clicks: those are the pages Google's AI uses from the site. If it says there are no answers, call `get_ai_visibility`: when no prompts are set up, offer to add some with `add_ai_prompts`: questions customers really ask, three to ten, fitted to the business ("best plumber in Salem", "alternatives to <competitor>", "is <product type> worth it"). Call without `confirm` and show the preview first, then stop: answers come in on Monday's check.
 
 `get_ai_actions` lists each prompt whose latest run doesn't name the site in every answer, with its run date and three kinds of action:
 
